@@ -2,6 +2,8 @@ dsc is a command-line utility that builds D# projects with dependencies on the .
 It receives its input as command-line arguments.
 The meaning of these command-line arguments can either be inferred from there position, as in `dsc Flame\Flame.dsc.dsproj`, or they can be specified explicitly, as in `dsc -source Flame\Flame.dsc.dsproj`.
 
+You can grab dsc the dsc binaries from the [releases page](../../Flame/releases).
+
 ## Position-based arguments
 A small but relevant subset of build arguments can be provided to dsc by using position-based arguments.
 These position-based arguments are, in the order they are passed to dsc:
