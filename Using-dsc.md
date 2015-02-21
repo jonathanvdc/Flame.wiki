@@ -1,0 +1,56 @@
+dsc is a command-line utility that builds D# projects with dependencies on the .net framework.
+It receives its input as command-line arguments.
+The meaning of these command-line arguments can either be inferred from there position, as in `dsc Flame\Flame.dsc.dsproj`, or they can be specified explicitly, as in `dsc -source Flame\Flame.dsc.dsproj`.
+
+## Position-based arguments
+A small but relevant subset of build arguments can be provided to dsc by using position-based arguments.
+These position-based arguments are, in the order they are passed to dsc:
+
+1. The source file to compile. This can be either a .ds source file, or a .dsproj project that references source files. It can also be specified by using the `-source` prefix. (_This build argument is required_)
+2. The output file for the compilation process. If the process does not yield a single output file (which is possible when compiling source code to another programming language), this path is used as a relative path for the output files. It can also be specified by using the `-target` prefix.
+3. The target platform. This is a unique identifier that specifies the compiler's output. It can also be referred to by using the `-platform` prefix. Reasonable values that can be provided to this option:
+ * `CLR` (_default_ - this target platform is used to build Flame, Flame.Compiler, Flame.Syntax and Flame.DSharp)
+ * `Python` (experimental - it is recommended you stick to reference and instance types)
+ * `C++` (highly experimental - invalid code tends to be generated, which makes a manual review inevitable)
+
+## Prefix-based arguments
+Prefix-based arguments can of course be used as an alternative way to pass typical arguments to the compiler, but they are mostly useful when specifying relatively rare requests and passing data to the back-end. This is a brief yet incomplete list of some of these prefixes:
+
+* `-source`: see entry on position-based arguments above.
+* `-target`: see entry on position-based arguments above.
+* `-platform`: see entry on position-based arguments above.
+* `-make-project`: this flag expects no arguments, and creates a .dsproj file based on the given compiler arguments and source file.
+* `-docs`: expects one argument, and instructs the compiler to generate documentation based on the assembly that has been parsed. Allowed argument values are:
+ * `xml`/`true`: generates XML documentation.
+ * `false`/`no`/`none`/any other value (_default_): does not generate any documentation.
+* `-verify`: expects one argument. This instructs the compiler to verify the assembly based on the aforementioned argument. Allowed argument values are:
+ * `true` (_default_): verify the assembly
+ * any other value: do not verify the assembly
+* `-file`: expects no arguments. Indicates that, no matter the extension of the `-source` path, it must be treated as a single source file.
+* `-project`: expects no arguments. Indicates that, no matter the extension of the `-source` path, it must be treated as a project file.
+* `-compile-all`: instructs the compiler to recompile the entire source assembly to the output path. Possible values are:
+ * `true` (_default_): the default build process is executed
+ * any other value: the compiler may omit members it does not find any references to.
+
+## Including build options in .dsproj projects
+Some build options, such as `-docs`, may be specified in the source .dsproj project by using an `<Option/>` tag.  
+For example:
+
+    <Option Key="docs" Value="xml" />
+
+tells the compiler to generate XML documentation for the project.
+
+## Dependencies
+dsc does not compile project dependencies automatically. It merely copies the compiled dependencies to its output path.
+
+## Example: Compiling Flame
+Flame can be compiled (assuming we are in the repository's root directory) by using:
+
+    dsc Flame\Flame.dsc.dsproj
+
+The process is analogous for Flame.Compiler, Flame.Syntax and Flame.DSharp. The complete build sequence is as follows:
+
+    dsc Flame\Flame.dsc.dsproj  
+    dsc Flame.Compiler\Flame.Compiler.dsc.dsproj  
+    dsc Flame.Syntax\Flame.Syntax.dsc.dsproj  
+    dsc Flame.DSharp\Flame.DSharp.dsc.dsproj
