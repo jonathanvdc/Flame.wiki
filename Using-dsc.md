@@ -45,7 +45,8 @@ tells the compiler to generate XML documentation for the project.
 ## Dependencies
 dsc does not compile project dependencies automatically. It merely copies the compiled dependencies to its output path.
 
-## Example: Compiling Flame
+## Examples
+### Compiling Flame
 Flame can be compiled (assuming we are in the repository's root directory) by using:
 
     dsc Flame\Flame.dsc.dsproj
@@ -56,3 +57,18 @@ The process is analogous for Flame.Compiler, Flame.Syntax and Flame.DSharp. The 
     dsc Flame.Compiler\Flame.Compiler.dsc.dsproj  
     dsc Flame.Syntax\Flame.Syntax.dsc.dsproj  
     dsc Flame.DSharp\Flame.DSharp.dsc.dsproj
+
+### Compiling the [Variables](../../tree/master/Examples/DSharp/Variables) example
+VariablesExample.dsproj can easily compiled to a .Net assembly by invoking dsc with:
+
+    dsc VariablesExample.dsproj
+
+It is equally possible, however, to compile the same project to Python or C++ code by invoking dsc with:
+
+    dsc VariablesExample.dsproj -platform C++
+
+or
+
+    dsc VariablesExample.dsproj -platform Python
+
+respectively.
