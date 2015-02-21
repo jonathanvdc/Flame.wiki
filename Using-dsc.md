@@ -30,7 +30,7 @@ Prefix-based arguments can of course be used as an alternative way to pass typic
  * any other value: do not verify the assembly
 * `-file`: expects no arguments. Indicates that, no matter the extension of the `-source` path, it must be treated as a single source file.
 * `-project`: expects no arguments. Indicates that, no matter the extension of the `-source` path, it must be treated as a project file.
-* `-compile-all`: instructs the compiler to recompile the entire source assembly to the output path. Possible values are:
+* `-compileall`: instructs the compiler to recompile the entire source assembly to the output path. Possible values are:
  * `true` (_default_): the default build process is executed
  * any other value: the compiler may omit members it does not find any references to.
 
