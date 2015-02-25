@@ -72,4 +72,4 @@ Flame can be compiled (assuming we are in the repository's root directory) by us
 
     dsc Flame\Flame.dsc.dsproj
 
-More detailed instructions can be found on the [Compiling Flame](../Compiling-Flame) page.
+More detailed instructions can be found on the [Compiling Flame](Compiling-Flame) page.
