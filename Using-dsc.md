@@ -52,7 +52,7 @@ tells the compiler to generate XML documentation for the project.
 dsc does not compile project dependencies automatically. It merely copies the compiled dependencies to its output path.
 
 ## Examples
-### Compiling the [Variables](../../tree/master/Examples/DSharp/Variables) example
+### Compiling the [variables example](../../tree/master/Examples/DSharp/Variables)
 VariablesExample.dsproj can easily compiled to a .Net assembly by invoking dsc with:
 
     dsc VariablesExample.dsproj
