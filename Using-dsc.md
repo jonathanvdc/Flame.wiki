@@ -13,7 +13,7 @@ These position-based arguments are, in the order they are passed to dsc:
 3. The target platform. This is a unique identifier that specifies the compiler's output. It can also be referred to by using the `-platform` prefix. Reasonable values that can be provided to this option:
  * `CLR` (_default_ - this target platform is used to build Flame, Flame.Compiler, Flame.Syntax and Flame.DSharp)
  * `Python` (experimental - it is recommended you stick to reference and instance types)
- * `C++` (highly experimental - invalid code tends to be generated, which makes a manual review inevitable)
+ * `C++` (experimental - this back-end does not yet support all ICodeGenerator features, and may generate forward references in certain situations)
 
 ## Prefix-based arguments
 Prefix-based arguments can of course be used as an alternative way to pass typical arguments to the compiler, but they are mostly useful when specifying relatively rare requests and passing data to the back-end. This is a brief yet incomplete list of some of these prefixes:
