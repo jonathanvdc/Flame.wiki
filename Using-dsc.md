@@ -53,7 +53,7 @@ dsc does not compile project dependencies automatically. It merely copies the co
 
 ## Examples
 ### Compiling the [variables example](../../tree/master/Examples/DSharp/Variables)
-VariablesExample.dsproj can easily compiled to a .Net assembly by invoking dsc with:
+VariablesExample.dsproj can easily be compiled to a .Net assembly by invoking dsc with:
 
     dsc VariablesExample.dsproj
 
