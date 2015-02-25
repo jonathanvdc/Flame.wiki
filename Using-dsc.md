@@ -14,6 +14,7 @@ These position-based arguments are, in the order they are passed to dsc:
  * `CLR` (_default_ - this target platform is used to build Flame, Flame.Compiler, Flame.Syntax and Flame.DSharp)
  * `Python` (experimental - it is recommended you stick to reference and instance types)
  * `C++` (experimental - this back-end does not yet support all ICodeGenerator features, and may generate forward references in certain situations)
+ * `contract`: generates textual contracts and descriptions for your data structures.
 
 ## Prefix-based arguments
 Prefix-based arguments can of course be used as an alternative way to pass typical arguments to the compiler, but they are mostly useful when specifying relatively rare requests and passing data to the back-end. This is a brief yet incomplete list of some of these prefixes:
@@ -33,6 +34,11 @@ Prefix-based arguments can of course be used as an alternative way to pass typic
 * `-compileall`: instructs the compiler to recompile the entire source assembly to the output path. Possible values are:
  * `true` (_default_): the default build process is executed
  * any other value: the compiler may omit members it does not find any references to.
+* `-docs-formatter`: expects one argument. Defines which documentation comment formatter the back-end should use. This flag is currently only supported by the C++ back-end. Possible values are:
+ * `xml`: generates XML documentation comments.
+ * `doxygen`: generates Doxygen documentation comments.
+ * any other value: uses the default, text contract-style formatter.
+ * _default_: uses the formatter specified by the back-end.
 
 ## Including build options in .dsproj projects
 Some build options, such as `-docs`, may be specified in the source .dsproj project by using an `<Option/>` tag.  
@@ -46,18 +52,6 @@ tells the compiler to generate XML documentation for the project.
 dsc does not compile project dependencies automatically. It merely copies the compiled dependencies to its output path.
 
 ## Examples
-### Compiling Flame
-Flame can be compiled (assuming we are in the repository's root directory) by using:
-
-    dsc Flame\Flame.dsc.dsproj
-
-The process is analogous for Flame.Compiler, Flame.Syntax and Flame.DSharp. The complete build sequence is as follows:
-
-    dsc Flame\Flame.dsc.dsproj  
-    dsc Flame.Compiler\Flame.Compiler.dsc.dsproj  
-    dsc Flame.Syntax\Flame.Syntax.dsc.dsproj  
-    dsc Flame.DSharp\Flame.DSharp.dsc.dsproj
-
 ### Compiling the [Variables](../../tree/master/Examples/DSharp/Variables) example
 VariablesExample.dsproj can easily compiled to a .Net assembly by invoking dsc with:
 
@@ -72,3 +66,10 @@ or
     dsc VariablesExample.dsproj -platform Python
 
 respectively.
+
+### Compiling Flame
+Flame can be compiled (assuming we are in the repository's root directory) by using:
+
+    dsc Flame\Flame.dsc.dsproj
+
+More detailed instructions can be found on the [Compiling Flame](../Compiling-Flame) page.
