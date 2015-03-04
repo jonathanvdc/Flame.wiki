@@ -39,6 +39,12 @@ Prefix-based arguments can of course be used as an alternative way to pass typic
  * `doxygen`: generates Doxygen documentation comments.
  * any other value: uses the default, text contract-style formatter.
  * _default_: uses the formatter specified by the back-end.
+* `-chat`: expects one argument. Provides a way of managing the amount of feedback the compiler provides.
+ * `none`/`zipit`: no output except completion/failure messages.
+ * `errors`: no output except errors and completion/failure messages.
+ * `warnings`/`warn`:  no output except warnings, errors and completion/failure messages.
+ * `messages`/`silent`: outputs messages, warnings and errors, as well as completion/failure notifications.
+ * `loud`/any other value (_default_): outputs all messages, warnings, errors and completion/failure notifications. The compiler's progress and current activity is also printed.
 
 ## Including build options in .dsproj projects
 Some build options, such as `-docs`, may be specified in the source .dsproj project by using an `<Option/>` tag.  
