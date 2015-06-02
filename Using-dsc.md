@@ -65,7 +65,7 @@ Prefix-based arguments can of course be used as an alternative way to pass typic
 Passes are prefixed with `-f`, and operate on the compiler's intermediate representation. They can be turned on or off explicitly, though this should not be necessary: dsc will select passes when appropriate.
 Some passes included in dsc:
 * `-flower-yield`: lowers `yield return` and `yield break` constructs to state machines. This requires a target environment that labels, enumerators and enumerables, and knows how to implement them. On by default when compiling with `-platform clr`.
-* `-fdead-code-elimination`: eliminates unreachable code. If some of the removed code corresponds to a statement or expression defined by the user, a warning is raised. On by default.
+* `-fdead-code-elimination`: eliminates unreachable code. If some of the removed code corresponds to a statement or expression defined by the user, a warning is raised. If a function does not always seem to resume control to the caller (it can do so by using a `return`, `throw` or `yield break` statement), a warning is logged, as well. On by default.
 
 ## Including build options in .dsproj projects
 Some build options, such as `-docs`, may be specified in the source .dsproj project by using an `<Option/>` tag.  
