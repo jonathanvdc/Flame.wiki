@@ -21,9 +21,9 @@ The `id` function simply returns its argument. Its implementation is straightfor
 
 #### C# implementation
     
-    public static T id<T>(T Value)
+    public static T id<T>(T value)
     {
-        return Value;
+        return value;
     }
 
 #### Constructing an IR tree
@@ -41,7 +41,7 @@ The `id` function simply returns its argument. Its implementation is straightfor
     var arg = new ArgumentVariable(parameters[0], 0);    
     
     // Creates an expression that gets the argument, and wraps that in a return statement.
-    // This is equivalent to C#'s `return Value;`.
+    // This is equivalent to C#'s `return value;`.
     return new ReturnStatement(arg.CreateGetExpression());
 
 ### [Ackermann–Péter function](https://en.wikipedia.org/wiki/Ackermann_function)
