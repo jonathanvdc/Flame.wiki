@@ -76,3 +76,66 @@ The following C# code will construct a Flame IR tree to match the given source c
             secondBody,
             thirdBody));
 
+### Creating an array that contains 0..(n - 1)
+This example uses local variables and manipulates arrays. It also contains the high-level `for` control flow structure.
+
+#### C# implementation
+
+    public static int[] Range(int n)
+    {
+        int[] results = new int[n];
+        for (int i = 0; i < n; i++)
+        {
+            results[i] = i;
+        }
+        return results;
+    }
+
+#### Constructing an IR tree
+
+    // Gets the declaring method (i.e. the Ackermann function).
+    IMethod declMethod = ...;
+
+    // Maps the function's parameter to a variable.
+    IParameter[] parameters = declMethod.GetParameters();
+    var arg = new ArgumentVariable(parameters[0], 0);    
+    // Caches the *expression* that gets the function's argument.
+    var getArg = arg.CreateGetExpression();
+    
+    // Creates a local variable. `LateBoundVariable` is Flame's equivalent of a local variable.
+    // Locals are live for the duration of the entire function in Flame: they are not
+    // associated with blocks. They can be explicitly marked for recycling by
+    // inserting a "release statement", though.
+    var results = new LateBoundVariable("results", declMethod.ReturnType);
+    var counter = new LateBoundVariable("i", PrimitiveTypes.Int32);
+    
+    // Initializes 'results' and 'i'.
+    var init = new BlockStatement(new IStatement[]
+    {
+        results.CreateSetStatement(new NewArrayExpression(PrimitiveTypes.Int32, new IExpression[] { getArg })),
+        counter.CreateSetStatement(new Int32Expression(0))
+    });
+
+    // Loop condition: `i < n`
+    var cond = new LessThanExpression(counter.CreateGetExpression(), getArg);
+
+    // Increments 'i'. This is equivalent to `i = i + 1;`.
+    var delta = counter.CreateSetStatement(new AddExpression(counter.CreateGetExpression(), new Int32Expression(1)));
+
+    // Create a pseudo-variable that represents `results[i]`.
+    var elemVar = new ElementVariable(results.CreateGetExpression(), 
+                                      new IExpression[] { counter.CreateGetExpression() });
+
+    // Performs `results[i] = i;`
+    var body = elemVar.CreateSetStatement(counter.CreateGetExpression());
+
+    // Finalizes and returns `results`.
+    var finalize = new BlockStatement(new IStatement[]
+    {
+        // There's no real need to release 'i' here, but it does
+        // demonstrate how to create release-statements.
+        counter.CreateReleaseStatement(),
+        new ReturnStatement(results.CreateGetExpression())
+    });
+
+    return new ForStatement(init, cond, delta, body, finalize);
