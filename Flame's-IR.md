@@ -16,6 +16,34 @@ Optimizations that extend beyond the reach of a single node and its children, su
 Flame's IR is highly extensible, thanks to of its use of run-time polymorphism and it not having an on-disk representation. Any implementation of `IStatement` or `IExpression` can be inserted into the IR tree, including your own.
 
 ## Examples
+### The `id` function.
+The `id` function simply returns its argument. Its implementation is straightforward, but it is a useful example to get acquainted with Flame's IR, and how parameters are consumed inside the IR. `id` is a generic function, but that doesn't really matter from the IR's perspective, because `id`'s simple implementation relieves us of having to create any locals or otherwise deal with types here.
+
+#### C# implementation
+    
+    public static T id<T>(T Value)
+    {
+        return Value;
+    }
+
+#### Constructing an IR tree
+    
+    // Gets the declaring method (i.e. the `id` function).
+    IMethod declMethod = ...;
+
+    // Maps the function's parameter to a "variable":
+    // an object that support creating a get-expression and a set-statement.
+    // Variables need not have an actual memory location. All they do
+    // is create expressions and statements.
+    IParameter[] parameters = declMethod.GetParameters();
+    // An argument variable is created by passing the parameter's signature
+    // and the parameter's index in the parameter list.
+    var arg = new ArgumentVariable(parameters[0], 0);    
+    
+    // Creates an expression that gets the argument, and wraps that in a return statement.
+    // This is equivalent to C#'s `return Value;`.
+    return new ReturnStatement(arg.CreateGetExpression());
+
 ### [Ackermann–Péter function](https://en.wikipedia.org/wiki/Ackermann_function)
 This example demonstrates creating comparison and arithmetic expressions, as well as selection control flow, and calling a function.
 
@@ -95,7 +123,7 @@ This example uses local variables and manipulates arrays. It also contains the h
 
 #### Constructing an IR tree
 
-    // Gets the declaring method (i.e. the Ackermann function).
+    // Gets the declaring method (i.e. the `Range` function).
     IMethod declMethod = ...;
 
     // Maps the function's parameter to a variable.
