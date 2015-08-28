@@ -13,6 +13,8 @@ will be optimized to:
 
 Optimizations that extend beyond the reach of a single node and its children, such as constant propagation, are usually performed by creating an [`INodeVisitor`](https://github.com/jonathanvdc/Flame/blob/ef6c97b35c86ce5d4794972d352ec484a0b6a1e1/Flame.Compiler/INode.ds) implementation, which then visits and optimizes the IR tree.
 
+Flame's IR is highly extensible, thanks to of its use of run-time polymorphism and it not having an on-disk representation. Any implementation of `IStatement` or `IExpression` can be inserted into the IR tree, including your own.
+
 ## Examples
 ### [Ackermann–Péter function](https://en.wikipedia.org/wiki/Ackermann_function)
 This example demonstrates creating comparison and arithmetic expressions, as well as selection control flow, and calling a function.
