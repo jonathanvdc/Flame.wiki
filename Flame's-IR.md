@@ -13,7 +13,7 @@ will be optimized to:
 
 Optimizations that extend beyond the reach of a single node and its children, such as constant propagation, are usually performed by creating an [`INodeVisitor`](https://github.com/jonathanvdc/Flame/blob/ef6c97b35c86ce5d4794972d352ec484a0b6a1e1/Flame.Compiler/INode.ds) implementation, which then visits and optimizes the IR tree.
 
-Flame's IR is highly extensible, thanks to of its use of run-time polymorphism and it not having an on-disk representation. Any implementation of `IStatement` or `IExpression` can be inserted into the IR tree, including your own.
+Flame's IR is highly extensible because of it being interface-based. Any implementation of `IStatement` or `IExpression` can be inserted into the IR tree, including your own.
 
 ## Examples
 ### The `id` function.
