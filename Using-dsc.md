@@ -2,7 +2,7 @@ dsc is a command-line utility that builds D# projects with dependencies on the .
 It receives its input as command-line arguments.
 The meaning of these command-line arguments can either be inferred from there position, as in `dsc Flame\Flame.dsc.dsproj`, or they can be specified explicitly, as in `dsc -source Flame\Flame.dsc.dsproj`.
 
-You can grab dsc the dsc binaries from the [releases page](../../Flame/releases).
+You can grab dsc the dsc binaries from the [releases page](../releases).
 
 ## Source files
 Source files are passed to dsc by providing their paths as command-line arguments, or passing dsc the path of one or more projects. Said input files are formally given by making them arguments to the `-source` parameter, but they are usually provided by placing them immediately after the `dsc` command.
@@ -79,7 +79,7 @@ tells the compiler to generate XML documentation for the project.
 dsc does not compile project dependencies automatically. It merely copies the compiled dependencies to its output path.
 
 ## Examples
-### Compiling the [variables example](../../tree/master/Examples/DSharp/Variables)
+### Compiling the [variables example](../tree/master/Examples/DSharp/Variables)
 VariablesExample.dsproj can easily be compiled to a .Net assembly by invoking dsc with:
 
     dsc VariablesExample.dsproj
