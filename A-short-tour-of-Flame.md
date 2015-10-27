@@ -10,7 +10,7 @@ It's quite possible to build just about any compilation pipeline you want with F
 1. The driver program parses the user's options, and creates a compiler log based on those, which will be used by various components for the remainder of the compilation pipeline.
 2. The front-end produces an assembly.
 3. The verifier makes sure that the superficial structure of the generated assembly is legal.
-4. The "recompiler" transforms the source assembly into an output assembly. This process is called "recompilation" because - at least from where Flame's standing - both input and output assemblies have the same overall structure. Most of what happening here is just asking the back-end to generate an assembly equivalent to the source assembly.
+4. The "recompiler" transforms the source assembly into an output assembly. This process is called "recompilation" because - at least from where Flame's standing - both input and output assemblies have the same overall structure. Most of what's happening here is just asking the back-end to generate an assembly equivalent to the source assembly.
   1. The back-end is asked to create members - namespaces, types, fields, methods... - that match the source assembly's members.
   2. Input method bodies are analyzed and optimized.
   2. The optimized method bodies are converted into back-end specific code blocks, which are then assigned to the correct output methods.
